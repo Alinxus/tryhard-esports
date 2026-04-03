@@ -1,0 +1,31 @@
+{
+  "guilds": {
+    "1489235184745447434": {
+      "points": {},
+      "stats": {
+        "record": {
+          "wins": 0,
+          "losses": 0
+        },
+        "players": {},
+        "matches": []
+      },
+      "roster": [],
+      "scrims": [],
+      "dashboard": {
+        "channelId": "",
+        "messageId": ""
+      },
+      "starboard": {
+        "channelId": "",
+        "threshold": 3,
+        "posts": {}
+      },
+      "tickets": {
+        "panelChannelId": "",
+        "ticketChannelIds": [],
+        "claims": {}
+      }
+    }
+  }
+}

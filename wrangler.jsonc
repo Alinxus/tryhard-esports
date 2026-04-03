@@ -1,0 +1,64 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "tryhard-esports-bot",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-04-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "containers": [
+    {
+      "class_name": "DiscordBotContainer",
+      "image": "./Dockerfile",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "DISCORD_BOT",
+        "class_name": "DiscordBotContainer"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DiscordBotContainer"]
+    }
+  ],
+  "vars": {
+    "CLAN_NAME": "Tryhard Esports",
+    "CLAN_TAG": "T¹",
+    "GAME_TITLE": "Call of Duty: Mobile",
+    "COMMAND_PREFIX": "/",
+    "TRYOUTS_OPEN": "true",
+    "LEADER_NAME": "Clan Leader",
+    "REGION": "Global",
+    "PRIMARY_COLOR": "#e63946",
+    "WEBSITE_URL": "https://example.com",
+    "DISCORD_INVITE_URL": "https://discord.gg/example",
+    "TIKTOK_URL": "https://tiktok.com/@tryhardesports",
+    "YOUTUBE_URL": "https://youtube.com/@tryhardesports",
+    "INSTAGRAM_URL": "https://instagram.com/tryhardesports",
+    "STARBOARD_EMOJI": "⭐",
+    "STARBOARD_THRESHOLD": "3",
+    "STAFF_ROLE_ID": "",
+    "TRYOUT_CATEGORY_ID": "",
+    "TRIAL_ROLE_ID": "",
+    "MEMBER_ROLE_ID": "",
+    "CAPTAIN_ROLE_ID": "",
+    "ANNOUNCEMENTS_CHANNEL_ID": "",
+    "DASHBOARD_CHANNEL_ID": "",
+    "DISCORD_CLIENT_ID": "1489378367076831343",
+    "DISCORD_GUILD_ID": "1489235184745447434",
+    "DISCORD_PUBLIC_KEY": "829bf7ea7f747b62c0961d9b2bcac7606a40f83ac357fcd158cdb204c4347cde"
+  },
+  "secrets": {
+    "required": [
+      "DISCORD_TOKEN",
+      "DISCORD_CLIENT_SECRET"
+    ]
+  }
+}

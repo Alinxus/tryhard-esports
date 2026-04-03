@@ -1,0 +1,29 @@
+{
+  "name": "discord",
+  "version": "1.0.0",
+  "description": "Tryhard Esports Discord bot for a Call of Duty: Mobile clan",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "check": "node --check src/index.js && node --check src/deploy-commands.js",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:restart": "pm2 restart tryhard-esports-bot",
+    "pm2:stop": "pm2 stop tryhard-esports-bot",
+    "pm2:logs": "pm2 logs tryhard-esports-bot",
+    "cf:deploy": "wrangler deploy",
+    "cf:list": "wrangler containers list",
+    "cf:logs": "wrangler tail"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@cloudflare/containers": "^0.0.20",
+    "discord.js": "^14.26.0",
+    "dotenv": "^17.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.69.0"
+  }
+}
